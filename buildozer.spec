@@ -24,4 +24,4 @@ p4a.local_recipes = %(source.dir)s/p4a-recipes
 
 [buildozer]
 log_level = 2
-warn_on_root = 1
+warn_on_root = 0
