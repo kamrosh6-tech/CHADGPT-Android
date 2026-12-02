@@ -17,6 +17,10 @@ android.accept_sdk_license = True
 android.allow_backup = True
 android.backup_rules =
 
+# Fixed python-for-android version for the charset-normalizer wheel fix
+p4a.branch = develop
+p4a.commit = 9562d1b4f306d0af1e76991c711114010dea4152
+
 [buildozer]
 log_level = 2
 warn_on_root = 1
