@@ -110,10 +110,6 @@ class LibThorVGRecipe(MesonRecipe):
             libomp = join(clang_lib_dir, "libomp.so")
             shprint(sh.cp, libomp, join("install", "lib"))
 
-            # setup bins
-            bin_dir = join("install", "bin")
-            for bin in self.bins:
-                shprint(sh.cp, join(bin_dir, bin), join(bin_dir, f"lib{bin}bin.so"))
 
 
 recipe = LibThorVGRecipe()
