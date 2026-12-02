@@ -1,1 +1,4 @@
-kivy==2.3.0
+# Runtime dependencies are resolved by python-for-android through buildozer.spec.
+# Host-only tests use Python's standard library.
+kivy==2.3.2
+plyer

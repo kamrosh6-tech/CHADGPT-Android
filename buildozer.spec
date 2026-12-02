@@ -3,21 +3,21 @@ title = CHADGPT
 package.name = chadgptmobile
 package.domain = org.chadgpt
 source.dir = .
-source.include_exts = py,kv,json,txt,gz
-version = 5.8.0
+source.include_exts = py,kv,json,md,gz
+version = 6.0.0
+requirements = python3,kivy==2.3.2,plyer
 orientation = portrait
 fullscreen = 0
-android.permissions = INTERNET
+android.permissions = INTERNET,ACCESS_NETWORK_STATE,ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION
 android.api = 35
 android.minapi = 24
-android.ndk = 25b
 android.archs = arm64-v8a
-requirements = python3,kivy==2.3.2
+android.ndk = 25b
 android.accept_sdk_license = True
 android.allow_backup = True
-android.backup_rules =
+android.enable_androidx = True
 
-# Fixed python-for-android version for the charset-normalizer wheel fix
+# Preserve the previously tested V5.8 Android build toolchain.
 p4a.branch = develop
 p4a.commit = 9562d1b4f306d0af1e76991c711114010dea4152
 p4a.local_recipes = %(source.dir)s/p4a-recipes

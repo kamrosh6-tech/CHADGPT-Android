@@ -14,7 +14,6 @@ class LibThorVGRecipe(MesonRecipe):
     config_otps = [
         "-Dsimd=true",
         "-Dbindings=capi",
-        "-Dtools=all",
         "-Dengines=cpu,gl",
         "-Dloaders=svg,png,jpg,ttf,webp",
         "-Dextra=opengl_es,lottie_exp,openmp",
@@ -23,13 +22,10 @@ class LibThorVGRecipe(MesonRecipe):
     skip_python = True
     depends = ["png", "libwebp", "jpeg"]
     patches = ["meson.patch"]
-    bins = ["tvg-lottie2gif", "tvg-svg2png"]
     built_libraries = {
         "libthorvg-1.so": "install/lib",
         "libomp.so": "install/lib"
     }
-    for bin in bins:
-        built_libraries[f"lib{bin}bin.so"] = "install/bin"
 
     def should_build(self, arch):
         return Recipe.should_build(self, arch)

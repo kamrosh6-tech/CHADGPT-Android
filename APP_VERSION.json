@@ -1,7 +1,7 @@
 {
   "app_name": "CHADGPT",
-  "app_version": "5.8.0",
+  "app_version": "6.0.0",
   "android_application_id": "org.chadgpt.chadgptmobile",
-  "engine_version": "5.8",
+  "engine_version": "5.9",
   "update_policy": "same_package_id_same_signing_key_higher_version_code"
 }

@@ -1,29 +1,32 @@
-name: Build CHADGPT Android APK
+name: Build CHADGPT V6.0 Android APK
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-
+    runs-on: ubuntu-22.04
+    container:
+      image: ghcr.io/kivy/buildozer:latest
+    timeout-minutes: 120
     steps:
-      - name: Checkout
+      - name: Check out source
         uses: actions/checkout@v4
-
-      - name: Build APK
+      - name: Run source and engine smoke tests
         run: |
-          docker pull ghcr.io/kivy/buildozer:latest
-          docker run --rm \
-            -v "$GITHUB_WORKSPACE":/home/user/hostcwd \
-            ghcr.io/kivy/buildozer:latest \
-            android debug
-
+          python -m compileall -q .
+          python -m unittest discover -s tests -v
+      - name: Build ARM64 debug APK
+        run: buildozer -v android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CHADGPT-V5.8-APK
+          name: CHADGPT-V6.0-ARM64-debug
           path: bin/*.apk
           if-no-files-found: error
+          retention-days: 14

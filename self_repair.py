@@ -131,8 +131,7 @@ class SelfRepairEngine:
     def inspect_project(self):
         files = [
             "main.py",
-            "engine_v5_8.py",
-            "chadgpt_v5_8.py",
+            "engines/engine_v5_9.py",
             "self_repair.py"
         ]
 
