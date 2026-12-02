@@ -20,6 +20,7 @@ android.backup_rules =
 # Fixed python-for-android version for the charset-normalizer wheel fix
 p4a.branch = develop
 p4a.commit = 9562d1b4f306d0af1e76991c711114010dea4152
+p4a.local_recipes = %(source.dir)s/p4a-recipes
 
 [buildozer]
 log_level = 2
