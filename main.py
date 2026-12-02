@@ -9,6 +9,7 @@ import sys
 import threading
 import importlib.util
 from pathlib import Path
+from self_repair import SelfRepairEngine
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -48,6 +49,9 @@ class ChadGPTMobile(App):
         self.data_dir = Path(self.user_data_dir)
         self.data_dir.mkdir(parents=True, exist_ok=True)
         os.environ["CHADGPT_DATA_DIR"] = str(self.data_dir)
+        self.repair = SelfRepairEngine(
+            data_dir=self.data_dir / "diagnostics"
+        )
 
         # Keep the active engine in app-private writable storage.
         bundled_engine = Path(__file__).with_name("engine_v5_8.py")
@@ -150,6 +154,7 @@ class ChadGPTMobile(App):
             font_size=sp(10), color=(0.58, 0.68, 0.8, 1)
         ))
         self.root_box.add_widget(footer)
+        Clock.schedule_once(self.start_self_diagnostics, 1)
         return self.root_box
 
     def _update_bg(self, *_):
@@ -366,12 +371,48 @@ class ChadGPTMobile(App):
                 lines.append("Tags: " + ", ".join(note["tags"]))
         self.set_output("\n".join(lines))
 
+    def start_self_diagnostics(self, *_):
+        """Run diagnostics away from the Kivy UI thread."""
+        self.diagnostics_state = "RUNNING"
+
+        def worker():
+            state = "READY"
+            try:
+                self.repair.run_diagnostics()
+            except Exception as exc:
+                state = "ERROR"
+                try:
+                    self.repair.record_error(
+                        exc, source="startup_diagnostics"
+                    )
+                except Exception:
+                    pass
+
+            Clock.schedule_once(
+                lambda dt: setattr(self, "diagnostics_state", state), 0
+            )
+
+        threading.Thread(
+            target=worker,
+            name="CHADGPT-Diagnostics",
+            daemon=True
+        ).start()
+
     def show_status(self, *_):
         report = self.core.evaluate()
         report["app_version"] = APP_VERSION
         report["engine_version"] = str(self.engine.VERSION)
         report["memory_file"] = str(self.data_dir / ("chadgpt_v" + str(self.engine.VERSION).replace(".", "_") + "_memory.gz"))
         report["security"] = self.guard.status()
+        diagnostic = self.repair.last_report or {}
+        report["self_diagnostics"] = {
+            "version": self.repair.VERSION,
+            "status": getattr(self, "diagnostics_state", "PENDING"),
+            "device": diagnostic.get("device", {}),
+            "project_checks": diagnostic.get("project_checks", []),
+            "recent_errors": diagnostic.get("recent_errors", []),
+            "report_file": str(self.repair.report_file)
+        }
         self.set_output("CHADGPT STATUS\n\n" + str(report))
 
     def save_now(self, *_):
