@@ -11,8 +11,8 @@ android.permissions = INTERNET
 android.api = 35
 android.minapi = 24
 android.ndk = 25b
-android.archs = arm64-v8a, armeabi-v7a
-requirements = python3,kivy==2.3.0
+android.archs = arm64-v8a
+requirements = python3,kivy==2.3.2
 android.accept_sdk_license = True
 android.allow_backup = True
 android.backup_rules =
