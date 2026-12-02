@@ -9,7 +9,7 @@ orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET
 android.api = 35
-android.minapi = 23
+android.minapi = 24
 android.ndk = 25b
 android.archs = arm64-v8a, armeabi-v7a
 requirements = python3,kivy==2.3.0
